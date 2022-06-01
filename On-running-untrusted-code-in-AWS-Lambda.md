@@ -1,8 +1,10 @@
 ## The appeal of AWS Lambda
 
-As of the writing, the running costs for `luajit.me` was approx. USD 50 monthly. The setup includes 3 smallest DO droplets for running untrusted code, and doesn't autoscale. There's some redundancy in the setup; the cost could probably be reduced to USD 30.
+The core feature of `luajit.me` is running untrusted Lua code submitted via Web UI.
 
-AWS Lambda is appealing as it would allow to drive costs down to 0 and enable autoscaling without any effort on my part. And it supports both `amd64` and `aarch64`!
+As of the writing, the running costs for `luajit.me` was approx. $50 monthly. The setup includes 3 smallest DO droplets for running untrusted code, and doesn't auto scale. There's some redundancy in the setup; the cost could probably be reduced to $30.
+
+AWS Lambda is appealing as it would allow to drive costs down to 0 and enable auto scaling without any effort on my part. Last but not least, it supports both `amd64` and `aarch64`!
 
 ## The need for sandboxing
 Sandboxing is a must. Even though it is presumably possible to isolate a Lambda function from the rest of the infrastructure, an exploit could leave it in a weird state. This is concerning as Lambdas are reused if requests come in a short succession.
@@ -59,4 +61,5 @@ Therefore I regret to discard AWS Lambda as the prospective option for `luajit.m
 
 ## Resources
 
-*TBD Post links to a code used for poking Lambda and benchmarking QEMU in Lambda.*
+ * [Sandboxing syscalls test source code](https://gist.github.com/mejedi/adbc33a0a3fdb9d06705e07da13a7695)
+ * [QEMU benchmark source code](https://gist.github.com/mejedi/686ec3415e1d3038be8c7a0d17e2e982)
