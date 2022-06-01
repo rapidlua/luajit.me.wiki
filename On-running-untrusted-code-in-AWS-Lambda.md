@@ -2,7 +2,7 @@
 
 The core feature of `luajit.me` is running untrusted Lua code submitted via Web UI.
 
-AWS Lambda is appealing as it would allow to drive costs down to 0 and enable auto scaling without any effort on my part. Last but not least, it supports both `amd64` and `aarch64`!
+AWS Lambda is appealing as it would allow to drive costs down and enable auto scaling without any effort on my part. Last but not least, it supports both `amd64` and `aarch64`!
 
 ## The need for sandboxing
 Sandboxing is a must. Even though it is presumably possible to isolate a Lambda function from the rest of the infrastructure, an exploit could leave it in a weird state. This is concerning as Lambdas are reused if requests come in a short succession.
