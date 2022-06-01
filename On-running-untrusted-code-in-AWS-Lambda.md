@@ -2,8 +2,6 @@
 
 The core feature of `luajit.me` is running untrusted Lua code submitted via Web UI.
 
-As of the writing, the running costs for `luajit.me` was approx. $50 monthly. The setup includes 3 smallest DO droplets for running untrusted code, and doesn't auto scale. There's some redundancy in the setup; the cost could probably be reduced to $30.
-
 AWS Lambda is appealing as it would allow to drive costs down to 0 and enable auto scaling without any effort on my part. Last but not least, it supports both `amd64` and `aarch64`!
 
 ## The need for sandboxing
