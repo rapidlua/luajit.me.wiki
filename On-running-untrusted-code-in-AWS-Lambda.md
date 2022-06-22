@@ -56,6 +56,19 @@ Long VM init time is also challenging; restoring from a QEMU snapshot could help
 
 Therefore I regret to discard AWS Lambda as the prospective option for `luajit.me`.
 
+## AWS Lambda should absolutely support sandboxing!
+
+People don't normally run untrusted code in AWS Lambda, I get it.
+
+However other perfectly valid use cases exist. Consider [image processing](https://offbyinfinity.com/2017/12/sandboxing-imagemagick-with-nsjail/), for example. ImageMagick is yet quite popular and it is [not particularly secure](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=imagemagick). One can easily contain the damage by running ImageMagick sandboxed using a tool like `nsjail`.
+
+To implement security in depth we place multiple layers of defence. Even in a greenfield project dealing with complex user inputs it is worthwhile to sandbox the processing logic. What if the code was not written in house? What if we are dealing with something relatively complex and arcane, like pdf?
+
+Do you know another case of complex software dealing with untrusted input? The web browser. If you Google for "*web screenshot API*" a handful of offerings will surface. This looks like a perfect job for AWS Lambda as it scales effortlessly. But, unfortunately your security is going to be compromised. Would you ever consider running Chrome with the sandbox disabled on your device? Why then you are willing to put your backends at risk?
+
+Sandboxing on Linux is typically achieved with a combination of namespaces, seccomp and cgroups. All three are Linux kernel features. AWS runs a dedicated micro VM for your Lambda. It runs Linux and it could've exposed the kernel features that are essential for sandboxing. Unfortunately, Amazon decided differently.
+
+If you are AWS user, you should ask Amazon for a less crippled Linux to power your Lambda.
 
 ## Resources
 
